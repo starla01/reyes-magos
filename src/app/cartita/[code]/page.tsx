@@ -84,6 +84,12 @@ async function Receipt({ params }: { params: Promise<{ code: string }> }) {
           Trae el PDF impreso o en tu celular. Incluye tu QR y una vista previa de {personalized ? "tu set" : "tu cartita"}.{" "}
           <Link href="/bases" className="underline hover:text-white/70">Bases de la rifa</Link>
         </p>
+        {!personalized && !delivered && (
+          <p className="mt-4 text-sm text-white/60">
+            ¿Prefieres el set personalizado con el nombre de tu peque (${price})?{" "}
+            <Link href="/armar" className="font-medium text-amber-300 underline hover:text-amber-200">Ármalo aquí</Link>
+          </p>
+        )}
       </div>
     </div>
   );

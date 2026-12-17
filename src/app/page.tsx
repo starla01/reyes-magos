@@ -37,12 +37,15 @@ export default function Home() {
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
               <FreeLetterForm />
             </div>
-            <p className="mt-8 text-center text-sm text-white/55">
-              ✨ ¿Personalizada con el nombre de tu peque? Pídela en el local
-              <Suspense fallback=".">
-                <Price />
-              </Suspense>
-            </p>
+            <div className="mt-8 rounded-2xl border border-amber-300/30 bg-amber-300/[0.06] p-5 text-center">
+              <p className="text-sm text-white/70">✨ ¿La quieres personalizada con el nombre de tu peque? Carta, certificado y sobre, también con folio para la rifa.</p>
+              <Link href="/armar" className="mt-3 inline-block rounded-full bg-amber-300 px-5 py-2.5 text-sm font-medium text-[#1b1236] hover:bg-amber-200">
+                Armar set personalizado
+                <Suspense fallback={null}>
+                  <Price />
+                </Suspense>
+              </Link>
+            </div>
           </div>
         </section>
       </main>
@@ -59,5 +62,5 @@ async function EventDate() {
 
 async function Price() {
   const e = await getPublicEvent();
-  return <>{e ? ` ($${e.personalizedPrice}).` : "."}</>;
+  return <>{e ? ` · $${e.personalizedPrice}` : ""}</>;
 }
