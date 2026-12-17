@@ -51,7 +51,7 @@ model Event {
   name              String
   prizeName         String
   personalizedPrice Int         @default(10) // MXN
-  maxFreePerPhone   Int         @default(3)
+  maxFreePerPhone   Int         @default(1)
   raffleRules       String      @db.Text
   raffleDrawAt      DateTime?
   status            EventStatus @default(PRE_REGISTRATION)

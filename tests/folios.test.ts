@@ -15,7 +15,7 @@ before(async () => {
     prisma.participant.deleteMany(), prisma.folioCounter.deleteMany(), prisma.staffUser.deleteMany(), prisma.event.deleteMany(),
   ]);
   await prisma.event.create({
-    data: { name: "Test", prizeName: "Consola", raffleRules: "-", status: "ACTIVE_EVENT", maxFreePerPhone: 3, eventDate: new Date("2027-01-06T18:00:00Z") },
+    data: { name: "Test", prizeName: "Consola", raffleRules: "-", status: "ACTIVE_EVENT", maxFreePerPhone: 1, eventDate: new Date("2027-01-06T18:00:00Z") },
   });
   staffId = (await prisma.staffUser.create({ data: { name: "T", username: "t", pinHash: "x", role: "ADMIN" } })).id;
 });
@@ -41,21 +41,21 @@ test("entregar dos veces la misma cartita en paralelo: solo una gana", async () 
 test("límite de gratuitas por teléfono, también con registros simultáneos", async () => {
   const phone = "5522222222";
   const results = await Promise.allSettled(Array.from({ length: 6 }, () => createFreeLetter({ fullName: "Mamá", phone })));
-  assert.equal(results.filter((r) => r.status === "fulfilled").length, 3);
+  assert.equal(results.filter((r) => r.status === "fulfilled").length, 1);
   const rejected = results.find((r) => r.status === "rejected") as PromiseRejectedResult;
   assert.ok(rejected.reason instanceof DomainError && rejected.reason.code === "FREE_LIMIT_REACHED");
 });
 
 test("anular libera cupo pero nunca reutiliza el folio", async () => {
   const phone = "5533333333";
-  const ls = [];
-  for (let i = 0; i < 3; i++) ls.push(await createFreeLetter({ fullName: "Papá", phone }));
-  const d = await deliverLetter(ls[0].id, staffId);
-  await voidLetter(ls[0].id, staffId, "Error de captura");
+  const l = await createFreeLetter({ fullName: "Papá", phone });
+  const d = await deliverLetter(l.id, staffId);
+  await assert.rejects(createFreeLetter({ fullName: "Papá", phone }), (e) => e instanceof DomainError && e.code === "FREE_LIMIT_REACHED");
+  await assert.rejects(voidLetter(l.id, staffId, ""), /motivo/);
+  await voidLetter(l.id, staffId, "Error de captura");
   const nueva = await createFreeLetter({ fullName: "Papá", phone });
   const d2 = await deliverLetter(nueva.id, staffId);
   assert.notEqual(d.folioCode, d2.folioCode);
-  await assert.rejects(voidLetter(ls[1].id, staffId, ""), /motivo/);
 });
 
 test("reimprimir no crea folio y queda en auditoría", async () => {

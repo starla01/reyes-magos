@@ -11,7 +11,7 @@ App web del bazar de Reyes Magos (06/01/2027). Un solo proyecto **Next.js 16 (Ap
   - `letters.ts`: preregistro gratuito con límite por teléfono, borrador y guardado del wizard de la personalizada, entrega transaccional (folio o cobro), reimpresión con auditoría, anulación con motivo.
   - `validation.ts`: esquemas zod (preregistro y opciones del wizard).
 - Endpoints públicos: `GET /api/event/active`, `GET /api/event/rules`, `POST /api/preregister`, `GET /api/lookup/[code]`.
-- Seed con 1 evento, 2 usuarios de staff, 6 gratuitas (2 entregadas) y 2 personalizadas.
+- Seed con 1 evento, 2 usuarios de staff, 5 gratuitas (2 entregadas) y 2 personalizadas.
 - Pruebas de integridad (`tests/folios.test.ts`): 30 entregas simultáneas, doble clic en entregar, límite por teléfono con registros simultáneos, anulación, reimpresión y personalizada.
 
 ## Correr en local
@@ -35,7 +35,7 @@ Usuarios del seed (solo desarrollo, cámbialos antes del evento): `admin` PIN `2
 
 ## Suposiciones de esta primera versión
 
-- Límite de **3 gratuitas por teléfono** (`Event.maxFreePerPhone`), configurable.
+- Límite de **1 gratuita por teléfono** (`Event.maxFreePerPhone`), decidido por Fernando; configurable.
 - Precio de la personalizada: **$10 MXN** (`Event.personalizedPrice`), configurable.
 - La personalizada no da folio de rifa.
 - Diseños del wizard provisionales: `noche-estrellada`, `camellos`, `pergamino-real`, `infantil-color`.
