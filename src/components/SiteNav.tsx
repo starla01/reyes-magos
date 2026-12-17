@@ -2,15 +2,14 @@ import Link from "next/link";
 
 export function SiteNav() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-night/70 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0b1030]/70 backdrop-blur-md">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 font-mono text-xs uppercase tracking-[0.2em]">
         <Link href="/" className="flex items-center gap-2 text-white">
           <span className="text-amber-300">✦</span> <span className="hidden sm:inline">Reyes Magos</span> 2027
         </Link>
         <div className="flex items-center gap-6 text-white/60">
-          <Link href="/#como-funciona" className="hidden hover:text-white sm:inline">Cómo funciona</Link>
           <Link href="/bases" className="hover:text-white">Bases</Link>
-          <Link href="/#registro" className="rounded-md border border-line px-3 py-1.5 text-white hover:border-white/40">
+          <Link href="/#registro" className="rounded-full border border-white/20 px-3 py-1.5 text-white hover:border-white/50">
             Registro
           </Link>
         </div>

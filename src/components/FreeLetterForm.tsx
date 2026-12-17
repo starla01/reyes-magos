@@ -7,7 +7,7 @@ import { useState, type FormEvent } from "react";
 type FieldErrors = Partial<Record<"fullName" | "phone" | "email", string>>;
 
 const input =
-  "w-full rounded-md border border-line bg-white/[0.03] px-3.5 py-2.5 text-white placeholder:text-white/30 outline-none transition focus:border-amber-300/70 focus:bg-white/[0.05]";
+  "w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-white placeholder:text-white/30 outline-none transition focus:border-amber-300/70 focus:bg-white/[0.05]";
 
 export function FreeLetterForm() {
   const router = useRouter();
@@ -32,8 +32,7 @@ export function FreeLetterForm() {
         body: JSON.stringify({
           fullName: form.get("fullName"),
           phone: form.get("phone"),
-          email: form.get("email") || undefined,
-        }),
+                  }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -59,21 +58,17 @@ export function FreeLetterForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
-      <Field label="Nombre del papá, mamá o tutor" error={fieldErrors.fullName}>
-        <input name="fullName" required autoComplete="name" placeholder="Nombre completo" className={input} />
+      <Field label="Tu nombre" error={fieldErrors.fullName}>
+        <input name="fullName" required autoComplete="name" placeholder="Nombre y apellido" className={input} />
       </Field>
-      <Field label="Teléfono / WhatsApp" hint="10 dígitos" error={fieldErrors.phone}>
+      <Field label="Tu teléfono" error={fieldErrors.phone}>
         <input name="phone" required inputMode="tel" autoComplete="tel" placeholder="771 123 4567" className={`${input} font-mono`} />
-      </Field>
-      <Field label="Correo (opcional)" error={fieldErrors.email}>
-        <input name="email" type="email" autoComplete="email" placeholder="tu@correo.com" className={input} />
       </Field>
 
       <label className="flex items-start gap-3 text-sm text-white/60">
         <input type="checkbox" name="accept" required className="mt-1 accent-amber-300" />
         <span>
-          Acepto las <Link href="/bases" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">bases de la rifa</Link>{" "}
-          y el uso de mis datos solo para este evento.
+          Acepto las <Link href="/bases" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">bases de la rifa</Link>.
         </span>
       </label>
 
@@ -82,9 +77,9 @@ export function FreeLetterForm() {
       <button
         type="submit"
         disabled={pending}
-        className="group inline-flex items-center justify-center gap-2 rounded-md bg-amber-300 px-5 py-3 font-medium text-black transition hover:bg-amber-200 disabled:opacity-60"
+        className="group inline-flex items-center justify-center gap-2 rounded-full bg-amber-300 px-5 py-3 font-medium text-[#1b1236] transition hover:bg-amber-200 disabled:opacity-60"
       >
-        {pending ? "Generando…" : "Obtener mi código"}
+        {pending ? "Un momento…" : "Pedir mi cartita"}
         <span className="transition group-hover:translate-x-0.5" aria-hidden>→</span>
       </button>
     </form>
