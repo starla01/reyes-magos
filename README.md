@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cartita a los Reyes Magos
 
-## Getting Started
+App web del bazar de Reyes Magos (06/01/2027). Un solo proyecto **Next.js 16 (App Router)** con el backend en Route Handlers (`src/app/api`), **TypeScript**, **Tailwind 4**, **Prisma 7 + PostgreSQL** y **zod**. La especificación está en `../SPECS.md` (v2.1).
 
-First, run the development server:
+## Estado: Fase 1 lista
+
+- Esquema Prisma v2.1 (`prisma/schema.prisma`) y migración inicial.
+- Utilidades en `src/lib`:
+  - `codes.ts`: `pickupCode` de 6 caracteres sin ambiguos, formato de folio `RM-2027-0001` / pedido `PZ-2027-0001` con el año del evento, normalización de teléfono mexicano, nombre parcial ("Juan P.").
+  - `serial.ts`: `nextSerial`, contador atómico en `FolioCounter` (sin folios duplicados con varias cajas).
+  - `letters.ts`: preregistro gratuito con límite por teléfono, borrador y guardado del wizard de la personalizada, entrega transaccional (folio o cobro), reimpresión con auditoría, anulación con motivo.
+  - `validation.ts`: esquemas zod (preregistro y opciones del wizard).
+- Endpoints públicos: `GET /api/event/active`, `GET /api/event/rules`, `POST /api/preregister`, `GET /api/lookup/[code]`.
+- Seed con 1 evento, 2 usuarios de staff, 6 gratuitas (2 entregadas) y 2 personalizadas.
+- Pruebas de integridad (`tests/folios.test.ts`): 30 entregas simultáneas, doble clic en entregar, límite por teléfono con registros simultáneos, anulación, reimpresión y personalizada.
+
+## Correr en local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env          # pon tu DATABASE_URL y un SESSION_SECRET
+npx prisma migrate dev        # crea las tablas
+npm run db:seed               # datos de prueba
+npm run dev                   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Pruebas (usan una base aparte, se borra en cada corrida):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# .env.test con DATABASE_URL apuntando a una base que termine en _test
+npm run test:db
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Usuarios del seed (solo desarrollo, cámbialos antes del evento): `admin` PIN `2027` (admin) y `caja1` PIN `0601` (staff). El login llega en la Fase 3.
 
-## Learn More
+## Suposiciones de esta primera versión
 
-To learn more about Next.js, take a look at the following resources:
+- Límite de **3 gratuitas por teléfono** (`Event.maxFreePerPhone`), configurable.
+- Precio de la personalizada: **$10 MXN** (`Event.personalizedPrice`), configurable.
+- La personalizada no da folio de rifa.
+- Diseños del wizard provisionales: `noche-estrellada`, `camellos`, `pergamino-real`, `infantil-color`.
+- La entrega (y el folio) se registra al imprimir en mostrador; si se imprimen por adelantado se separará en dos pasos.
+- Si el tutor llega al límite, la API no devuelve sus códigos (protege contra que alguien recoja cartitas ajenas sabiendo el teléfono).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Siguientes fases
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Formulario público de la gratuita, `/bases` y confirmación con QR.
+3. Login de staff, mostrador `/staff`, wizard `/staff/personalizar` y PDFs.
+4. Admin, estadísticas, auditoría, CSV y rifa proyectable.
+5. Pruebas de campo con la impresora real.
