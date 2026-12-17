@@ -59,7 +59,7 @@ export function PrizeBanner() {
           <p className="mt-1 text-base font-semibold leading-tight">Gana una consola de videojuegos portátil</p>
           <p className="mt-1 hidden text-xs text-white/55 sm:block">Tu cartita trae el folio. No hay que comprar nada.</p>
           <div className="mt-2 flex gap-3 text-sm sm:mt-3">
-            <a href="#registro" onClick={() => set("min")} className="whitespace-nowrap font-medium text-amber-300 hover:text-amber-200">
+            <a href="/armar" onClick={() => set("min")} className="whitespace-nowrap font-medium text-amber-300 hover:text-amber-200">
               Quiero participar →
             </a>
             <a href="/bases" className="text-white/50 hover:text-white/80">Bases</a>

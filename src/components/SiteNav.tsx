@@ -9,8 +9,8 @@ export function SiteNav() {
         </Link>
         <div className="flex items-center gap-6 text-white/60">
           <Link href="/bases" className="hover:text-white">Bases</Link>
-          <Link href="/#registro" className="rounded-full border border-white/20 px-3 py-1.5 text-white hover:border-white/50">
-            Registro
+          <Link href="/armar" className="rounded-full border border-white/20 px-3 py-1.5 text-white hover:border-white/50">
+            Pedir cartita
           </Link>
         </div>
       </nav>
