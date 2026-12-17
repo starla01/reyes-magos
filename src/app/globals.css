@@ -51,6 +51,7 @@
   .print-sheet { width: 8.5in !important; height: 11in !important; box-shadow: none !important; break-after: page; margin: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .print-sheet:last-child { break-after: auto; }
   .print-sheet.print-landscape { page: landscape; width: 11in !important; height: 8.5in !important; }
+  .ticket-minis .print-sheet { width: 100% !important; height: auto !important; break-after: auto !important; }
   /* Las hojas solo se imprimen desde caja (/imprimir). Vistas previas y muestras no salen en papel. */
   body:not(:has(.print-authorized)) main { display: none !important; }
   body:not(:has(.print-authorized))::before {

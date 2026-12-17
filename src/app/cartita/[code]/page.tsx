@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import QRCode from "qrcode";
 import { Suspense } from "react";
-import { PrintButton } from "@/components/PrintButton";
 import { SiteFooter, SiteNav } from "@/components/SiteNav";
 import { normalizeCode, partialName } from "@/lib/codes";
 import { prisma } from "@/lib/db";
@@ -77,12 +76,14 @@ async function Receipt({ params }: { params: Promise<{ code: string }> }) {
         )}
       </ol>
 
-      <div className="mt-10 flex flex-wrap gap-3 print:hidden">
-        <a href={qrDataUrl} download={`cartita-${letter.pickupCode}.svg`} className="rounded-md bg-white px-5 py-3 font-medium text-black hover:bg-white/85">
-          Descargar QR
+      <div className="mt-10 print:hidden">
+        <a href={`/cartita/${letter.pickupCode}/pdf`} className="inline-block rounded-md bg-white px-6 py-3 font-medium text-black hover:bg-white/85">
+          Descargar PDF
         </a>
-        <PrintButton />
-        <Link href="/bases" className="rounded-md border border-line px-5 py-3 text-white/80 hover:border-white/40">Bases</Link>
+        <p className="mt-3 text-sm text-white/45">
+          Trae el PDF impreso o en tu celular. Incluye tu QR y una vista previa de {personalized ? "tu set" : "tu cartita"}.{" "}
+          <Link href="/bases" className="underline hover:text-white/70">Bases de la rifa</Link>
+        </p>
       </div>
     </div>
   );
