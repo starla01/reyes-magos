@@ -24,15 +24,23 @@ Fase 2: landing con cielo parallax (`src/components/Sky.tsx`), formulario de la 
 - Seed con 1 evento, 2 usuarios de staff, 5 gratuitas (2 entregadas) y 2 personalizadas.
 - Pruebas de integridad (`tests/folios.test.ts`): 30 entregas simultáneas, doble clic en entregar, límite por teléfono con registros simultáneos, anulación, reimpresión y personalizada.
 
-## Correr en local
+## Correr en local (Mac, Windows o Linux)
+
+Necesitas **Node.js 20.19 o más nuevo** (`node -v`). No hace falta instalar Postgres ni Docker: se usa una base local con `prisma dev`.
 
 ```bash
 npm install
-cp .env.example .env          # pon tu DATABASE_URL y un SESSION_SECRET
-npx prisma migrate dev        # crea las tablas
-npm run db:seed               # datos de prueba
-npm run dev                   # http://localhost:3000
+npm run local          # la primera vez crea .env, la base y datos de prueba; luego abre http://localhost:3000
 ```
+
+- Público: http://localhost:3000 · Wizard en el local: http://localhost:3000/armar
+- Caja: http://localhost:3000/staff (usuario `caja1`, PIN `0601`; admin `admin`, PIN `2027`)
+- Muestra del set de impresión: http://localhost:3000/muestra
+- `npm run local:reset` vuelve a cargar los datos de prueba (borra lo demás).
+- `npm run db:stop` apaga la base local.
+- Para probar en tu teléfono, conéctalo al mismo Wi-Fi y abre la dirección "Network" que muestra la terminal.
+
+Si prefieres tu propio Postgres, pon tu `DATABASE_URL` en `.env` (ver `.env.example`) y `npm run local` lo usa.
 
 Pruebas (usan una base aparte, se borra en cada corrida):
 

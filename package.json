@@ -12,7 +12,10 @@
     "db:studio": "prisma studio",
     "postinstall": "prisma generate",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:db": "dotenv -e .env.test -- sh -c 'prisma migrate deploy && tsx --test tests/*.test.ts'"
+    "test:db": "dotenv -e .env.test -- sh -c 'prisma migrate deploy && tsx --test tests/*.test.ts'",
+    "local": "node scripts/local.mjs",
+    "local:reset": "node scripts/local.mjs --seed",
+    "db:stop": "prisma dev stop cartitas"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -41,5 +44,8 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }
