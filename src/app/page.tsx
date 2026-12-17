@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { FreeLetterForm } from "@/components/FreeLetterForm";
+import { PrizeBanner } from "@/components/PrizeBanner";
 import { Scene } from "@/components/Scene";
 import { SiteFooter, SiteNav } from "@/components/SiteNav";
 import { getPublicEvent } from "@/lib/public-event";
@@ -46,6 +47,7 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
+      <PrizeBanner />
     </>
   );
 }
