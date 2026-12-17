@@ -36,6 +36,5 @@ export const customizationSchema = z.object({
   mention: z.string().trim().max(30).optional(), // hermano, amigo o mascota a mencionar
   baseMessageId: z.enum(MESSAGE_IDS),
   message: z.string().trim().min(20).max(1400),
-  includeReplySheet: z.boolean().default(true),
 });
 export type Customization = z.infer<typeof customizationSchema>;

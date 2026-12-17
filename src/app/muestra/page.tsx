@@ -15,7 +15,6 @@ const SAMPLE: Customization = {
   ...SAMPLE_INPUT,
   childFullName: "Sofía Hernández Ruiz",
   message: buildMessage(SAMPLE_INPUT, EVENT_DATE),
-  includeReplySheet: true,
 };
 
 export default function MuestraPage({ searchParams }: PageProps<"/muestra">) {

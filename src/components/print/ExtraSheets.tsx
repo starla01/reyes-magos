@@ -1,59 +1,6 @@
-import { Camel, King, OctoStar, Sparkle } from "./Kings";
+import { Camel, OctoStar, Sparkle } from "./Kings";
 import { P } from "./palette";
 import { Sheet } from "./Sheet";
-
-/** Hoja de respuesta con renglones y dibujo para colorear (SPECS 7.5c-2). */
-export function ReplySheet() {
-  return (
-    <Sheet label="Hoja de respuesta">
-      <svg viewBox="0 0 850 1100" className="absolute inset-0 h-full w-full" aria-hidden>
-        <text x="425" y="150" textAnchor="middle" fontFamily="var(--font-script)" fontSize="58" fill={P.ink} transform="rotate(-4 425 150)">
-          Nos encantará recibir tu respuesta
-        </text>
-        {Array.from({ length: 15 }, (_, i) => (
-          <line key={i} x1="90" x2="760" y1={240 + i * 40} y2={240 + i * 40} stroke="#c9ccd8" strokeWidth="1.5" />
-        ))}
-        <text x="430" y="880" fontFamily="var(--font-script)" fontSize="34" fill={P.ink}>Firmado:</text>
-        <line x1="545" x2="760" y1="882" y2="882" stroke="#9aa0b4" strokeWidth="1.5" />
-        <path d="M60,1060 C240,1030 420,1050 600,1040 C700,1034 760,1040 790,1046" fill="none" stroke="#222" strokeWidth="2" />
-        <King kind="melchor" variant="line" x={150} y={1050} s={0.7} />
-        <Camel variant="line" x={330} y={1046} s={0.75} />
-        <King kind="baltasar" variant="line" x={560} y={1046} s={0.7} />
-        <King kind="gaspar" variant="line" x={690} y={1046} s={0.66} />
-        {[[90, 930], [250, 960], [480, 925], [760, 950], [620, 900]].map(([x, y]) => (
-          <Sparkle key={`${x}-${y}`} x={x} y={y} r={10} fill="#fff" stroke="#222" />
-        ))}
-      </svg>
-    </Sheet>
-  );
-}
-
-/** Hoja para colorear (SPECS 7.5c-3). Horizontal. */
-export function ColoringSheet() {
-  return (
-    <Sheet landscape label="Hoja para colorear">
-      <svg viewBox="0 0 1100 850" className="absolute inset-0 h-full w-full" aria-hidden>
-        <text x="550" y="200" textAnchor="middle" fontFamily="var(--font-round)" fontWeight="700" fontSize="96" fill="#fff" stroke="#222" strokeWidth="3" strokeLinejoin="round">
-          ¡Feliz Día de Reyes!
-        </text>
-        {[[90, 80, 22], [230, 300, 14], [980, 90, 20], [880, 290, 16], [520, 300, 12], [60, 380, 16], [1030, 400, 14], [380, 60, 12], [700, 60, 14]].map(([x, y, r]) => (
-          <Sparkle key={`${x}-${y}`} x={x} y={y} r={r} fill="#fff" stroke="#222" />
-        ))}
-        {[[160, 250], [320, 360], [760, 340], [960, 220], [640, 250]].map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r="8" fill="#fff" stroke="#222" strokeWidth="2" />
-        ))}
-        <path d="M30,560 C200,500 380,540 560,520 C760,498 900,540 1070,515" fill="none" stroke="#222" strokeWidth="2" />
-        <path d="M30,790 C260,760 520,780 760,770 C900,764 1000,772 1070,780" fill="none" stroke="#222" strokeWidth="2.5" />
-        <King kind="melchor" variant="line" x={190} y={784} s={1.75} />
-        <Camel variant="line" x={500} y={780} s={1.9} />
-        <King kind="gaspar" variant="line" x={790} y={782} s={1.7} />
-        <King kind="baltasar" variant="line" x={960} y={784} s={1.75} />
-        <rect x="300" y="724" width="70" height="56" rx="6" fill="#fff" stroke="#222" strokeWidth="2" />
-        <path d="M335,724 V780 M300,750 H370" stroke="#222" strokeWidth="2" />
-      </svg>
-    </Sheet>
-  );
-}
 
 /** Marcas de corte en las esquinas de un recuadro centrado (x, y en % de la hoja). */
 function CropMarks({ x, y }: { x: number; y: number }) {

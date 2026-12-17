@@ -70,7 +70,6 @@ async function main() {
     city: "Pachuca",
     baseMessageId: "camino",
     message: buildMessage({ childName: "Mateo", gender: "nino", childAge: 7, city: "Pachuca", baseMessageId: "camino" }, new Date("2027-01-06T18:00:00Z")),
-    includeReplySheet: true,
   });
   await deliverLetter(p1.id, caja.id);
   const p2 = await createPersonalizedDraft({});
