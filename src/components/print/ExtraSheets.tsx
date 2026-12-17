@@ -20,15 +20,24 @@ function CropMarks({ x, y }: { x: number; y: number }) {
   );
 }
 
-/** Certificado oficial de Buen Comportamiento (SPECS 7.5c-4). Horizontal, al 75% de la hoja. */
+/**
+ * Medidas del sobre y del certificado, en pulgadas. El frente del sobre mide 6.4 × 4.5 in
+ * (16.3 × 11.4 cm, C6) y el certificado 0.2 in (5 mm) menos por lado para que entre sin forzarlo.
+ */
+export const ENVELOPE_IN = { w: 6.4, h: 4.5 };
+export const CERT_IN = { w: ENVELOPE_IN.w - 0.2, h: ENVELOPE_IN.h - 0.2 };
+
+/** Certificado oficial de Buen Comportamiento (SPECS 7.5c-4), del tamaño del sobre, centrado con marcas de corte. */
 export function CertificateSheet({ childName, year }: { childName: string; year: number }) {
+  const left = ((11 - CERT_IN.w) / 2 / 11) * 100;
+  const top = ((8.5 - CERT_IN.h) / 2 / 8.5) * 100;
+  const VH = Math.round((1100 * CERT_IN.h) / CERT_IN.w); // alto del viewBox con el mismo aspecto
   return (
     <Sheet landscape label="Certificado de buen comportamiento">
-      {/* Certificado al 75% de la hoja (8.25 × 6.4 in), centrado, con marcas de corte. */}
-      {/* Se corta por el borde dorado exterior: 12.5% de margen + el borde de 30/1100 y 30/850 del certificado */}
-      <CropMarks x={12.5 + (75 * 30) / 1100} y={12.5 + (75 * 30) / 850} />
-      <div className="absolute" style={{ left: "12.5%", top: "12.5%", width: "75%", height: "75%", containerType: "inline-size" }}>
-        <svg viewBox="0 0 1100 850" className="absolute inset-0 h-full w-full" aria-hidden>
+      {/* Se corta por el borde exterior del certificado. */}
+      <CropMarks x={left} y={top} />
+      <div className="absolute" style={{ left: `${left}%`, top: `${top}%`, width: `${100 - 2 * left}%`, height: `${100 - 2 * top}%`, containerType: "inline-size" }}>
+        <svg viewBox={`0 0 1100 ${VH}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <defs>
             <pattern id="cert-tile" width="50" height="50" patternUnits="userSpaceOnUse">
               <rect width="50" height="50" fill="#fdf3d8" />
@@ -41,35 +50,35 @@ export function CertificateSheet({ childName, year }: { childName: string; year:
               <circle cx="50" cy="50" r="4" fill={P.blueLight} />
             </pattern>
           </defs>
-          <path d="M30,30 H1070 V820 H30 Z M110,110 H990 V740 H110 Z" fill="url(#cert-tile)" fillRule="evenodd" />
-          <rect x="30" y="30" width="1040" height="790" fill="none" stroke={P.gold} strokeWidth="5" />
-          <rect x="110" y="110" width="880" height="630" fill="none" stroke={P.gold} strokeWidth="5" />
-          <rect x="122" y="122" width="856" height="606" fill="none" stroke={P.blue} strokeWidth="1.5" />
-          {[[70, 70], [1030, 70], [70, 780], [1030, 780]].map(([x, y]) => (
+          <path d={`M0,0 H1100 V${VH} H0 Z M66,66 H1034 V${VH - 66} H66 Z`} fill="url(#cert-tile)" fillRule="evenodd" />
+          <rect x="3" y="3" width="1094" height={VH - 6} fill="none" stroke={P.gold} strokeWidth="6" />
+          <rect x="66" y="66" width="968" height={VH - 132} fill="none" stroke={P.gold} strokeWidth="5" />
+          <rect x="78" y="78" width="944" height={VH - 156} fill="none" stroke={P.blue} strokeWidth="1.5" />
+          {[[33, 33], [1067, 33], [33, VH - 33], [1067, VH - 33]].map(([x, y]) => (
             <g key={`${x}-${y}`}>
-              <circle cx={x} cy={y} r="34" fill={P.blue} stroke={P.gold} strokeWidth="4" />
-              <Sparkle x={x} y={y} r={20} fill={P.goldLight} />
+              <circle cx={x} cy={y} r="28" fill={P.blue} stroke={P.gold} strokeWidth="4" />
+              <Sparkle x={x} y={y} r={17} fill={P.goldLight} />
             </g>
           ))}
-          <Sparkle x={190} y={180} r={24} fill={P.gold} />
-          <Sparkle x={910} y={180} r={24} fill={P.gold} />
-          <Sparkle x={160} y={680} r={14} fill={P.goldLight} />
-          <Sparkle x={940} y={680} r={14} fill={P.goldLight} />
+          <Sparkle x={150} y={150} r={24} fill={P.gold} />
+          <Sparkle x={950} y={150} r={24} fill={P.gold} />
+          <Sparkle x={130} y={VH - 130} r={13} fill={P.goldLight} />
+          <Sparkle x={970} y={VH - 130} r={13} fill={P.goldLight} />
         </svg>
-        <div className="absolute inset-x-[12%] top-[14%] bottom-[16%] flex flex-col items-center justify-center text-center" style={{ color: P.blue }}>
-          <p style={{ fontFamily: "var(--font-title)", fontSize: "1.7cqw", letterSpacing: "0.35em" }}>CERTIFICADO OFICIAL</p>
-          <p style={{ fontFamily: "var(--font-script)", fontSize: "8.2cqw", lineHeight: 1.05 }}>Buen Comportamiento</p>
-          <p className="mt-[1.4cqw]" style={{ fontFamily: "var(--font-hand)", fontSize: "2.1cqw", color: P.ink }}>
+        <div className="absolute inset-x-[10%] top-[11%] bottom-[12%] flex flex-col items-center justify-center text-center" style={{ color: P.blue }}>
+          <p style={{ fontFamily: "var(--font-title)", fontSize: "1.6cqw", letterSpacing: "0.35em" }}>CERTIFICADO OFICIAL</p>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "7.6cqw", lineHeight: 1.05 }}>Buen Comportamiento</p>
+          <p className="mt-[1cqw]" style={{ fontFamily: "var(--font-hand)", fontSize: "2.1cqw", color: P.ink }}>
             Los Reyes Magos de Oriente certifican que
           </p>
-          <p style={{ fontFamily: "var(--font-script)", fontSize: "7cqw", lineHeight: 1.15 }}>{childName}</p>
+          <p style={{ fontFamily: "var(--font-script)", fontSize: "6.4cqw", lineHeight: 1.12 }}>{childName}</p>
           <p style={{ fontFamily: "var(--font-hand)", fontSize: "2.1cqw", color: P.ink }}>forma parte de su lista de niños buenos del</p>
-          <p style={{ fontFamily: "var(--font-title)", fontSize: "3.4cqw", fontWeight: 700 }}>{year}</p>
-          <div className="mt-[1.8cqw] flex w-full justify-around" style={{ fontFamily: "var(--font-script)", fontSize: "3.2cqw" }}>
+          <p style={{ fontFamily: "var(--font-title)", fontSize: "3.1cqw", fontWeight: 700 }}>{year}</p>
+          <div className="mt-[1.2cqw] flex w-full justify-around" style={{ fontFamily: "var(--font-script)", fontSize: "3cqw" }}>
             {["Melchor", "Gaspar", "Baltasar"].map((n) => (
               <div key={n} className="flex flex-col items-center">
                 <span>{n}</span>
-                <span className="border-t px-[3cqw] pt-[0.3cqw]" style={{ borderColor: P.gold, fontFamily: "var(--font-title)", fontSize: "0.9cqw", letterSpacing: "0.2em" }}>
+                <span className="border-t px-[3cqw] pt-[0.3cqw]" style={{ borderColor: P.gold, fontFamily: "var(--font-title)", fontSize: "1cqw", letterSpacing: "0.2em" }}>
                   S. M. {n.toUpperCase()}
                 </span>
               </div>
@@ -77,6 +86,9 @@ export function CertificateSheet({ childName, year }: { childName: string; year:
           </div>
         </div>
       </div>
+      <p className="absolute inset-x-0 bottom-[6%] text-center text-[1.1cqw] text-neutral-500">
+        Recorta por las marcas: {(CERT_IN.w * 2.54).toFixed(1)} × {(CERT_IN.h * 2.54).toFixed(1)} cm, entra en el sobre de {(ENVELOPE_IN.w * 2.54).toFixed(1)} × {(ENVELOPE_IN.h * 2.54).toFixed(1)} cm
+      </p>
     </Sheet>
   );
 }
@@ -86,8 +98,8 @@ export function CertificateSheet({ childName, year }: { childName: string; year:
  * El frente queda al centro; las solapas se doblan hacia atrás y se pegan.
  */
 export function EnvelopeSheet({ fullName, year }: { fullName: string; year: number }) {
-  // Frente 640×450 (≈ 16.3 × 11.4 cm, tamaño C6) centrado en la hoja.
-  const X = 105, Y = 300, W = 640, H = 450;
+  const W = ENVELOPE_IN.w * 100, H = ENVELOPE_IN.h * 100; // 1 unidad = 0.01 in
+  const X = (850 - W) / 2, Y = 300;
   const perforations = Array.from({ length: 9 }, (_, i) => i);
   return (
     <Sheet label="Sobre personalizado">
