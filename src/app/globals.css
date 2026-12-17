@@ -1,6 +1,39 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-night: #05060a;
+  --color-line: rgb(255 255 255 / 0.1);
+}
+
+/* Capas parallax: Parallax.tsx actualiza --scroll (px) en el contenedor. */
+.parallax-layer {
+  transform: translate3d(0, calc(var(--scroll, 0) * var(--depth, 0) * 1px), 0);
+  will-change: transform;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.twinkle { animation: twinkle 4s ease-in-out infinite; }
+
+@keyframes glow {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.glow { animation: glow 6s ease-in-out infinite; transform-origin: center; }
+
+/* Cuadrícula fina tipo plano técnico */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-layer { transform: none !important; }
+  .twinkle, .glow { animation: none; }
 }

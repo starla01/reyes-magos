@@ -2,7 +2,11 @@
 
 App web del bazar de Reyes Magos (06/01/2027). Un solo proyecto **Next.js 16 (App Router)** con el backend en Route Handlers (`src/app/api`), **TypeScript**, **Tailwind 4**, **Prisma 7 + PostgreSQL** y **zod**. La especificación está en `../SPECS.md` (v2.1).
 
-## Estado: Fase 1 lista
+## Estado: Fases 1 y 2 listas
+
+Fase 2: landing con cielo parallax (`src/components/Sky.tsx`), formulario de la gratuita, confirmación con QR en `/cartita/[code]` y bases en `/bases`. Línea visual en SPECS 7.1.
+
+### Fase 1
 
 - Esquema Prisma v2.1 (`prisma/schema.prisma`) y migración inicial.
 - Utilidades en `src/lib`:
@@ -44,7 +48,6 @@ Usuarios del seed (solo desarrollo, cámbialos antes del evento): `admin` PIN `2
 
 ## Siguientes fases
 
-2. Formulario público de la gratuita, `/bases` y confirmación con QR.
-3. Login de staff, mostrador `/staff`, wizard `/staff/personalizar` y PDFs.
+3. Login de staff, mostrador `/staff`, wizard `/staff/personalizar` con vista previa en vivo para teléfono y PDFs.
 4. Admin, estadísticas, auditoría, CSV y rifa proyectable.
 5. Pruebas de campo con la impresora real.
