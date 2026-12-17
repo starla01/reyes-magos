@@ -24,6 +24,10 @@ Fase 2: landing con cielo parallax (`src/components/Sky.tsx`), formulario de la 
 - Seed con 1 evento, 2 usuarios de staff, 5 gratuitas (2 entregadas) y 2 personalizadas.
 - Pruebas de integridad (`tests/folios.test.ts`): 30 entregas simultáneas, doble clic en entregar, límite por teléfono con registros simultáneos, anulación, reimpresión y personalizada.
 
+## Publicar en internet
+
+Ver [DEPLOY.md](DEPLOY.md) (Vercel gratis + Neon Postgres).
+
 ## Correr en local (Mac, Windows o Linux)
 
 Necesitas **Node.js 20.19 o más nuevo** (`node -v`). No hace falta instalar Postgres ni Docker: se usa una base local con `prisma dev`.
