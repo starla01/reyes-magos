@@ -15,5 +15,8 @@ export function errorResponse(e: unknown) {
     return NextResponse.json({ error: "INVALID_INPUT", message: "Datos inválidos", details: e.issues }, { status: 400 });
   }
   console.error(e);
-  return NextResponse.json({ error: "INTERNAL", message: "Error interno" }, { status: 500 });
+  // Pista sin datos sensibles: tipo y código del error (p. ej. PrismaClientKnownRequestError P1001).
+  const err = e as { name?: string; code?: string };
+  const hint = [err.name, err.code].filter(Boolean).join(" ");
+  return NextResponse.json({ error: "INTERNAL", message: hint ? `Error interno (${hint})` : "Error interno" }, { status: 500 });
 }
