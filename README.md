@@ -46,7 +46,7 @@ Usuarios del seed (solo desarrollo, cámbialos antes del evento): `admin` PIN `2
 ## Suposiciones de esta primera versión
 
 - Límite de **1 gratuita por teléfono** (`Event.maxFreePerPhone`), decidido por Fernando; configurable.
-- Precio de la personalizada: **$10 MXN** (`Event.personalizedPrice`), configurable.
+- Precio del set personalizado: **$16 MXN** (`Event.personalizedPrice`), decidido por Fernando; configurable.
 - La personalizada no da folio de rifa.
 - Diseños del wizard provisionales: `noche-estrellada`, `camellos`, `pergamino-real`, `infantil-color`.
 - La entrega (y el folio) se registra al imprimir en mostrador; si se imprimen por adelantado se separará en dos pasos.

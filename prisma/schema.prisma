@@ -50,7 +50,7 @@ model Event {
   id                String      @id @default(cuid())
   name              String
   prizeName         String
-  personalizedPrice Int         @default(10) // MXN
+  personalizedPrice Int         @default(16) // MXN
   maxFreePerPhone   Int         @default(1)
   raffleRules       String      @db.Text
   raffleDrawAt      DateTime?

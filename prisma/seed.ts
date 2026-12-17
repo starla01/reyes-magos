@@ -33,7 +33,7 @@ async function main() {
     data: {
       name: "Bazar de Juguetes Reyes Magos 2027",
       prizeName: "Consola de Videojuegos",
-      personalizedPrice: 10,
+      personalizedPrice: 16,
       maxFreePerPhone: 1,
       raffleRules: RULES,
       status: "ACTIVE_EVENT",

@@ -78,7 +78,7 @@ test("personalizada: no se cobra sin wizard completo; luego recibe PZ y cobra", 
   const d = await deliverLetter(p.id, staffId);
   assert.equal(d.orderNumber, "PZ-2027-0001");
   assert.equal(d.folioCode, null);
-  assert.equal(d.paidAmount, 10);
+  assert.equal(d.paidAmount, 16);
   assert.equal(d.feePaid, true);
 });
 
@@ -93,5 +93,5 @@ test("wizard de papás: personalizada completa queda pendiente y se cobra en caj
   );
   const d = await deliverLetter(l.id, staffId);
   assert.match(d.orderNumber!, /^PZ-2027-\d{4}$/);
-  assert.equal(d.paidAmount, 10);
+  assert.equal(d.paidAmount, 16);
 });
