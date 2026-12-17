@@ -27,9 +27,11 @@ async function Receipt({ params }: { params: Promise<{ code: string }> }) {
   const code = normalizeCode((await params).code);
   const letter = await prisma.letterEntry.findUnique({
     where: { pickupCode: code },
-    include: { participant: { select: { fullName: true } } },
+    include: { participant: { select: { fullName: true } }, event: { select: { personalizedPrice: true } } },
   });
-  if (!letter || letter.type !== "FREE") notFound();
+  if (!letter) notFound();
+  const personalized = letter.type === "PERSONALIZED";
+  const price = letter.event.personalizedPrice;
 
   // El QR contiene solo el código: el lector del mostrador lo "teclea" en la búsqueda.
   const qrSvg = await QRCode.toString(letter.pickupCode, { type: "svg", margin: 1, color: { dark: "#000000", light: "#ffffff" } });
@@ -40,17 +42,19 @@ async function Receipt({ params }: { params: Promise<{ code: string }> }) {
     <div className="mx-auto max-w-xl px-5 py-16 sm:py-24">
       <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-white/45">
         <span className="h-px w-8 bg-amber-300/70" />
-        {delivered ? "Cartita entregada" : "Registro listo"}
+        {delivered ? "Cartita entregada" : personalized ? `Personalizada para ${letter.childName}` : "Cartita gratuita"}
       </p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-        {delivered ? "¡Ya tienes tu folio!" : "Tu cartita te espera."}
+        {delivered ? (personalized ? "¡Lista!" : "¡Ya tienes tu folio!") : "Pasa a caja con este código."}
       </h1>
       {letter.participant && <p className="mt-3 text-white/50">A nombre de {partialName(letter.participant.fullName)}</p>}
 
       <div className="mt-10 overflow-hidden rounded-xl border border-line bg-night print:border-black">
         <div className="flex items-center justify-between border-b border-line px-5 py-3 font-mono text-xs text-white/45">
           <span>CÓDIGO DE REGISTRO</span>
-          <span className={delivered ? "text-emerald-400" : "text-amber-300"}>● {delivered ? "ENTREGADA" : "PENDIENTE"}</span>
+          <span className={delivered ? "text-emerald-400" : "text-amber-300"}>
+            ● {delivered ? "ENTREGADA" : personalized ? `A PAGAR $${price}` : "GRATIS"}
+          </span>
         </div>
         <div className="flex flex-col items-center gap-6 px-5 py-10 sm:flex-row sm:justify-between sm:px-8">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG generado en el servidor */}
@@ -65,9 +69,12 @@ async function Receipt({ params }: { params: Promise<{ code: string }> }) {
       </div>
 
       <ol className="mt-10 flex flex-col gap-4 text-white/65">
-        <li className="flex gap-4"><span className="font-mono text-amber-300">01</span>Guarda esta pantalla o toma una captura.</li>
-        <li className="flex gap-4"><span className="font-mono text-amber-300">02</span>Pasa al local de ventas y muestra tu código o QR.</li>
-        <li className="flex gap-4"><span className="font-mono text-amber-300">03</span>Recibe tu cartita impresa con su folio para la rifa gratuita.</li>
+        <li className="flex gap-4"><span className="font-mono text-amber-300">01</span>Muestra este código o QR en caja.</li>
+        {personalized ? (
+          <li className="flex gap-4"><span className="font-mono text-amber-300">02</span>Paga ${price} y te imprimimos la carta, el certificado y el sobre.</li>
+        ) : (
+          <li className="flex gap-4"><span className="font-mono text-amber-300">02</span>Recibe tu carta impresa con su folio para la rifa gratuita.</li>
+        )}
       </ol>
 
       <div className="mt-10 flex flex-wrap gap-3 print:hidden">

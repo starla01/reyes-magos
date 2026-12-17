@@ -2,7 +2,13 @@
 
 App web del bazar de Reyes Magos (06/01/2027). Un solo proyecto **Next.js 16 (App Router)** con el backend en Route Handlers (`src/app/api`), **TypeScript**, **Tailwind 4**, **Prisma 7 + PostgreSQL** y **zod**. La especificación está en `../SPECS.md` (v2.1).
 
-## Estado: Fases 1 y 2 listas
+## Estado: Fases 1, 2 y 3 listas
+
+Fase 3 (wizard y caja):
+- `/armar`: wizard para los papás en el local (pensado para teléfono). Eligen **gratuita** (carta general + folio) o **personalizada** (carta con nombre, certificado y sobre) y ven la vista previa en vivo. Al final reciben un código para pasar a caja.
+- `/staff`: caja con login (usuario + PIN). Busca o escanea el código, entrega la gratuita (asigna folio) o cobra la personalizada, y abre la impresión. Reimprimir queda en auditoría.
+- `/imprimir/[id]`: impresión real (solo staff), abre el diálogo de imprimir automáticamente.
+- `/muestra`: set de impresión con datos de ejemplo.
 
 Fase 2: landing con cielo parallax (`src/components/Sky.tsx`), formulario de la gratuita, confirmación con QR en `/cartita/[code]` y bases en `/bases`. Línea visual en SPECS 7.1.
 

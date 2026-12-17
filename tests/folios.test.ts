@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { prisma } from "../src/lib/db";
 import { DomainError } from "../src/lib/errors";
-import { createFreeLetter, createPersonalizedDraft, deliverLetter, reprintLetter, saveCustomization, voidLetter } from "../src/lib/letters";
+import { createFreeLetter, createPersonalizedDraft, createPersonalizedLetter, deliverLetter, reprintLetter, saveCustomization, voidLetter } from "../src/lib/letters";
 
 let staffId = "";
 
@@ -80,4 +80,18 @@ test("personalizada: no se cobra sin wizard completo; luego recibe PZ y cobra", 
   assert.equal(d.folioCode, null);
   assert.equal(d.paidAmount, 10);
   assert.equal(d.feePaid, true);
+});
+
+test("wizard de papás: personalizada completa queda pendiente y se cobra en caja", async () => {
+  const l = await createPersonalizedLetter(
+    { childName: "Leo", gender: "nino", baseMessageId: "camino", message: "Querido Leo, te queremos mucho." },
+    { fullName: "Rosa Cruz", phone: "5566666666" },
+  );
+  assert.equal(l.status, "PENDING_PICKUP");
+  await assert.rejects(
+    createPersonalizedLetter({ childName: "", gender: "nino", baseMessageId: "camino", message: "corto" }),
+  );
+  const d = await deliverLetter(l.id, staffId);
+  assert.match(d.orderNumber!, /^PZ-2027-\d{4}$/);
+  assert.equal(d.paidAmount, 10);
 });

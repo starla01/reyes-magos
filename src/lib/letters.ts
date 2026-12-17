@@ -227,3 +227,36 @@ export async function voidLetter(letterId: string, adminId: string, reason: stri
     return updated;
   });
 }
+
+/**
+ * Personalizada creada por los papás desde el wizard (SPECS 3.11): llega completa y queda
+ * pendiente de cobro en caja. El tutor es opcional; si da teléfono, la caja lo encuentra por él.
+ */
+export async function createPersonalizedLetter(customization: Customization, tutor?: { fullName: string; phone: string }) {
+  const data = customizationSchema.parse(customization);
+  const event = await getCurrentEvent();
+  if (!event || event.status !== "ACTIVE_EVENT") {
+    throw new DomainError("EVENT_NOT_ACTIVE", "La caja no está abierta todavía");
+  }
+  const participant = tutor
+    ? await prisma.participant.upsert({
+        where: { phone: tutor.phone },
+        create: { fullName: tutor.fullName, phone: tutor.phone },
+        update: {},
+      })
+    : null;
+  return withUniquePickupCode((pickupCode) =>
+    prisma.letterEntry.create({
+      data: {
+        eventId: event.id,
+        participantId: participant?.id,
+        type: "PERSONALIZED",
+        pickupCode,
+        childName: data.childName,
+        reyesMessage: data.message,
+        customization: data as Prisma.InputJsonValue,
+      },
+      select: { id: true, pickupCode: true, type: true, status: true },
+    }),
+  );
+}
