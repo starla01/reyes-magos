@@ -128,7 +128,7 @@ export async function saveCustomization(letterId: string, staffId: string, data:
 
 /**
  * Entrega e impresión (SPECS 3.4): todo en una transacción.
- * FREE → folio RM-AAAA-NNNN sin cobro. PERSONALIZED → pedido PZ-AAAA-NNNN y cobro.
+ * FREE → folio RM-AAAA-NNNN sin cobro. PERSONALIZED → folio RM-AAAA-NNNN + pedido PZ-AAAA-NNNN y cobro.
  */
 export async function deliverLetter(letterId: string, staffId: string) {
   return prisma.$transaction(async (tx) => {
@@ -160,8 +160,11 @@ export async function deliverLetter(letterId: string, staffId: string) {
       if (!parsed.success) {
         throw new DomainError("CUSTOMIZATION_INCOMPLETE", "Falta completar el wizard", parsed.error.issues);
       }
+      // El set también trae folio de rifa (la rifa sigue gratuita; los $ son por la impresión).
+      const folio = await nextSerial(tx, event.id, event.eventDate, "FOLIO");
       const { code } = await nextSerial(tx, event.id, event.eventDate, "ORDER");
       data = {
+        folioCode: folio.code,
         orderNumber: code,
         feePaid: true,
         paidAmount: event.personalizedPrice,

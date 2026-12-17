@@ -39,7 +39,7 @@ async function Muestra({ searchParams }: { searchParams: Promise<Record<string, 
       </div>
       <div className="print-area mx-auto flex max-w-3xl flex-col gap-8 px-4">
         {tipo === "personalizada" ? (
-          <PersonalizedSet data={SAMPLE} eventDate={EVENT_DATE} orderNumber="PZ-2027-0001" />
+          <PersonalizedSet data={SAMPLE} eventDate={EVENT_DATE} orderNumber="PZ-2027-0001" folioCode="RM-2027-0043" qrSvg={qrSvg} />
         ) : (
           <FreeLetter eventDate={EVENT_DATE} folioCode="RM-2027-0042" qrSvg={qrSvg} />
         )}

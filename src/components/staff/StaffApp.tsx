@@ -103,7 +103,7 @@ function Counter({ me, onLogout }: { me: { name: string; role: string }; onLogou
       if (tab) tab.location.href = `${d.printUrl}?auto=1`;
       setNotice({
         kind: "ok",
-        text: kind === "reprint" ? `Reimpresión de ${letter.folioCode ?? letter.orderNumber}` : d.folioCode ? `Folio ${d.folioCode} entregado` : `Cobrado $${d.paidAmount} · ${d.orderNumber}`,
+        text: kind === "reprint" ? `Reimpresión de ${letter.folioCode ?? letter.orderNumber}` : d.orderNumber ? `Cobrado $${d.paidAmount} · folio ${d.folioCode}` : `Folio ${d.folioCode} entregado`,
       });
       setQ("");
       input.current?.focus();
@@ -173,7 +173,7 @@ function Counter({ me, onLogout }: { me: { name: string; role: string }; onLogou
               </p>
             </div>
             <span className="font-mono text-sm text-slate-500">
-              {l.status === "DELIVERED" ? (l.folioCode ?? l.orderNumber) : l.status === "VOID" ? "ANULADA" : "Pendiente"}
+              {l.status === "DELIVERED" ? l.folioCode : l.status === "VOID" ? "ANULADA" : "Pendiente"}
               {l.reprintCount > 0 ? ` · ${l.reprintCount} reimpr.` : ""}
             </span>
             {l.status === "PENDING_PICKUP" && (

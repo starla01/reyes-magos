@@ -77,7 +77,7 @@ test("personalizada: no se cobra sin wizard completo; luego recibe PZ y cobra", 
   });
   const d = await deliverLetter(p.id, staffId);
   assert.equal(d.orderNumber, "PZ-2027-0001");
-  assert.equal(d.folioCode, null);
+  assert.match(d.folioCode!, /^RM-2027-\d{4}$/); // el set también participa en la rifa
   assert.equal(d.paidAmount, 16);
   assert.equal(d.feePaid, true);
 });

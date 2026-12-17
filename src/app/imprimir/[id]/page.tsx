@@ -36,21 +36,21 @@ async function PrintContent({ params, searchParams }: { params: Promise<{ id: st
     return <p className="mx-auto max-w-md text-center text-white/80">Esta cartita todavía no se entrega o cobra en caja ({letter.status}).</p>;
   }
 
+  const qrSvg = letter.folioCode ? await QRCode.toString(letter.folioCode, { type: "svg", margin: 0 }) : null;
   let content;
   if (letter.type === "FREE") {
-    const qrSvg = letter.folioCode ? await QRCode.toString(letter.folioCode, { type: "svg", margin: 0 }) : null;
     content = <FreeLetter eventDate={letter.event.eventDate} folioCode={letter.folioCode} qrSvg={qrSvg} />;
   } else {
     const data = customizationSchema.safeParse(letter.customization);
     if (!data.success) return <p className="text-center text-white/80">Faltan datos del wizard.</p>;
-    content = <PersonalizedSet data={data.data} eventDate={letter.event.eventDate} orderNumber={letter.orderNumber} />;
+    content = <PersonalizedSet data={data.data} eventDate={letter.event.eventDate} orderNumber={letter.orderNumber} folioCode={letter.folioCode} qrSvg={qrSvg} />;
   }
 
   return (
     <>
       <div className="no-print mx-auto mb-6 flex max-w-3xl items-center justify-between gap-3 px-4 text-white">
         <p className="font-mono text-sm text-white/70">
-          {letter.folioCode ?? letter.orderNumber} · {letter.type === "FREE" ? "Gratuita" : `Personalizada (${letter.childName})`}
+          {letter.folioCode}{letter.orderNumber ? ` · ${letter.orderNumber}` : ""} · {letter.type === "FREE" ? "Gratuita" : `Personalizada (${letter.childName})`}
           {letter.reprintCount > 0 ? ` · reimpresión ${letter.reprintCount}` : ""}
         </p>
         <PrintButton />

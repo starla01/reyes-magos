@@ -129,7 +129,7 @@ export function Wizard({ price, eventDateIso }: { price: number; eventDateIso: s
             tag={`$${price}`}
             highlight
             title="Personalizada"
-            lines={["Carta con el nombre de tu peque", "Certificado de buen comportamiento", "Sobre con su nombre"]}
+            lines={["Carta con el nombre de tu peque", "Certificado de buen comportamiento", "Sobre con su nombre", "Folio para la rifa"]}
             preview={
               <div className={printFontVars}>
                 <LetterSheet greeting={greeting({ childName: "Sofía", gender: "nina" })} body={buildMessage({ childName: "Sofía", gender: "nina", baseMessageId: "estrella" }, eventDate)} closing="Un abrazo mágico," />
@@ -161,7 +161,7 @@ export function Wizard({ price, eventDateIso }: { price: number; eventDateIso: s
           {mode === "free" ? (
             <FreeLetterPreview eventDate={eventDate} />
           ) : tab === "carta" ? (
-            <LetterSheet greeting={greeting({ childName: shownName, gender })} body={message} closing="Un abrazo mágico," />
+            <LetterSheet greeting={greeting({ childName: shownName, gender })} body={message} closing="Un abrazo mágico," folioCode="RM-2027-····" />
           ) : tab === "certificado" ? (
             <div className="pt-[20%] pb-[20%]"><div className="shadow-xl shadow-black/30"><CertificateCard childName={shownName} year={behaviorYear(eventDate)} /></div></div>
           ) : (

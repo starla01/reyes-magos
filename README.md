@@ -55,7 +55,7 @@ Usuarios del seed (solo desarrollo, cámbialos antes del evento): `admin` PIN `2
 
 - Límite de **1 gratuita por teléfono** (`Event.maxFreePerPhone`), decidido por Fernando; configurable.
 - Precio del set personalizado: **$16 MXN** (`Event.personalizedPrice`), decidido por Fernando; configurable.
-- La personalizada no da folio de rifa.
+- La personalizada también recibe folio de rifa (RM-2027-NNNN) y número de orden (PZ-…). Los $16 son solo por la impresión del set; la rifa sigue siendo gratuita.
 - Diseños del wizard provisionales: `noche-estrellada`, `camellos`, `pergamino-real`, `infantil-color`.
 - La entrega (y el folio) se registra al imprimir en mostrador; si se imprimen por adelantado se separará en dos pasos.
 - Si el tutor llega al límite, la API no devuelve sus códigos (protege contra que alguien recoja cartitas ajenas sabiendo el teléfono).
