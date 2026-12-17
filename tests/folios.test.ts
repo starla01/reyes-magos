@@ -73,7 +73,7 @@ test("personalizada: no se cobra sin wizard completo; luego recibe PZ y cobra", 
   const p = await createPersonalizedDraft({});
   await assert.rejects(deliverLetter(p.id, staffId), (e) => e instanceof DomainError && e.code === "CUSTOMIZATION_INCOMPLETE");
   await saveCustomization(p.id, staffId, {
-    childName: "Sofía", design: "camellos", baseMessageId: "x", message: "Querida Sofía, ¡feliz Día de Reyes!", signedBy: "gaspar",
+    childName: "Sofía", gender: "nina", baseMessageId: "regalos", message: "Querida Sofía, ¡feliz Día de Reyes!",
   });
   const d = await deliverLetter(p.id, staffId);
   assert.equal(d.orderNumber, "PZ-2027-0001");

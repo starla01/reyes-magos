@@ -21,24 +21,21 @@ export const preregisterSchema = z.object({
 export type PreregisterInput = z.infer<typeof preregisterSchema>;
 
 /**
- * Opciones del wizard de la personalizada (SPECS 3.11). Primera versión:
- * los diseños y mensajes base son suposiciones hasta que Fernando los defina.
+ * Opciones del wizard de la personalizada (SPECS 3.11 y 7.5c).
+ * `message` es el texto final de la carta; si el papá no lo edita se genera con el mensaje base.
  */
-export const DESIGNS = ["noche-estrellada", "camellos", "pergamino-real", "infantil-color"] as const;
-export const SIGNERS = ["melchor", "gaspar", "baltasar", "los-tres"] as const;
+export const GENDERS = ["nina", "nino"] as const;
+export const MESSAGE_IDS = ["estrella", "camino", "regalos"] as const;
 
 export const customizationSchema = z.object({
-  childName: z.string().trim().min(1).max(40),
-  childAge: z.number().int().min(0).max(17).optional(),
-  nickname: z.string().trim().max(40).optional(),
-  design: z.enum(DESIGNS),
-  accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-  baseMessageId: z.string().min(1),
-  message: z.string().trim().min(10).max(1200),
-  achievement: z.string().trim().max(200).optional(),
-  toImprove: z.string().trim().max(200).optional(),
-  specialDetail: z.string().trim().max(200).optional(),
-  signedBy: z.enum(SIGNERS).default("los-tres"),
-  nameFont: z.string().max(40).optional(),
+  childName: z.string().trim().min(1).max(30),
+  childFullName: z.string().trim().max(60).optional(), // para el sobre; si falta se usa childName
+  gender: z.enum(GENDERS),
+  childAge: z.number().int().min(1).max(14).optional(),
+  city: z.string().trim().max(40).optional(),
+  mention: z.string().trim().max(30).optional(), // hermano, amigo o mascota a mencionar
+  baseMessageId: z.enum(MESSAGE_IDS),
+  message: z.string().trim().min(20).max(1400),
+  includeReplySheet: z.boolean().default(true),
 });
 export type Customization = z.infer<typeof customizationSchema>;

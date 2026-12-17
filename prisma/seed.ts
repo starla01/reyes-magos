@@ -4,6 +4,7 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { prisma } from "../src/lib/db";
+import { buildMessage } from "../src/lib/reyes-messages";
 import { createFreeLetter, createPersonalizedDraft, deliverLetter, saveCustomization } from "../src/lib/letters";
 
 const RULES = `BASES DE LA RIFA GRATUITA (borrador, revisar antes de publicar)
@@ -63,15 +64,17 @@ async function main() {
   const p1 = await createPersonalizedDraft({});
   await saveCustomization(p1.id, caja.id, {
     childName: "Mateo",
+    childFullName: "Mateo Pérez Gómez",
+    gender: "nino",
     childAge: 7,
-    design: "noche-estrellada",
-    baseMessageId: "buen-comportamiento",
-    message: "Querido Mateo: vimos lo mucho que ayudaste en casa este año. ¡Sigue así! Con cariño, Melchor, Gaspar y Baltasar.",
-    signedBy: "los-tres",
+    city: "Pachuca",
+    baseMessageId: "camino",
+    message: buildMessage({ childName: "Mateo", gender: "nino", childAge: 7, city: "Pachuca", baseMessageId: "camino" }, new Date("2027-01-06T18:00:00Z")),
+    includeReplySheet: true,
   });
   await deliverLetter(p1.id, caja.id);
   const p2 = await createPersonalizedDraft({});
-  await saveCustomization(p2.id, caja.id, { childName: "Sofía", design: "camellos" });
+  await saveCustomization(p2.id, caja.id, { childName: "Sofía", gender: "nina" });
 
   const counts = await prisma.letterEntry.groupBy({ by: ["type", "status"], _count: true });
   console.log("Seed listo. Admin:", admin.username, "Staff:", caja.username);
