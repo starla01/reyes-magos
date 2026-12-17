@@ -3,6 +3,7 @@ import { errorResponse } from "@/lib/api";
 import { normalizeCode, normalizePhone } from "@/lib/codes";
 import { prisma } from "@/lib/db";
 import { getCurrentEvent } from "@/lib/letters";
+import { sealCode } from "@/lib/seal";
 import { requireStaff } from "@/lib/session";
 
 /** Búsqueda del mostrador por código, folio, pedido, teléfono, tutor o niño. Sin q: las 30 más recientes. */
@@ -53,6 +54,7 @@ export async function GET(request: NextRequest) {
         pickupCode: l.pickupCode,
         folioCode: l.folioCode,
         orderNumber: l.orderNumber,
+        sealCode: l.status === "DELIVERED" ? sealCode(l) : null,
         childName: l.childName,
         tutor: l.participant?.fullName ?? null,
         phone: l.participant?.phone ?? null,

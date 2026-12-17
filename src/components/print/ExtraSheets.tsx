@@ -1,6 +1,8 @@
 import { Camel, OctoStar, Sparkle } from "./Kings";
 import { P } from "./palette";
+import { Seal } from "./Seal";
 import { Sheet } from "./Sheet";
+import type { SealInfo } from "@/lib/seal";
 
 /** Marcas de corte en las esquinas de un recuadro centrado (x, y en % de la hoja). */
 function CropMarks({ x, y }: { x: number; y: number }) {
@@ -28,7 +30,7 @@ export const ENVELOPE_IN = { w: 6.4, h: 4.5 };
 export const CERT_IN = { w: ENVELOPE_IN.w - 0.2, h: ENVELOPE_IN.h - 0.2 };
 
 /** El certificado en sí, sin la hoja: se usa en la impresión y en la vista previa del wizard. */
-export function CertificateCard({ childName, year, fill = false }: { childName: string; year: number; fill?: boolean }) {
+export function CertificateCard({ childName, year, fill = false, seal }: { childName: string; year: number; fill?: boolean; seal?: SealInfo | null }) {
   const VH = Math.round((1100 * CERT_IN.h) / CERT_IN.w); // alto del viewBox con el mismo aspecto
   return (
     <div
@@ -59,7 +61,7 @@ export function CertificateCard({ childName, year, fill = false }: { childName: 
           </g>
         ))}
         <Sparkle x={150} y={150} r={24} fill={P.gold} />
-        <Sparkle x={950} y={150} r={24} fill={P.gold} />
+        {!seal && <Sparkle x={950} y={150} r={24} fill={P.gold} />}
         <Sparkle x={130} y={VH - 130} r={13} fill={P.goldLight} />
         <Sparkle x={970} y={VH - 130} r={13} fill={P.goldLight} />
       </svg>
@@ -83,12 +85,13 @@ export function CertificateCard({ childName, year, fill = false }: { childName: 
           ))}
         </div>
       </div>
+      {seal && <Seal code={seal.code} year={seal.year} size={14} style={{ left: "80%", top: "9%" }} />}
     </div>
   );
 }
 
 /** Certificado oficial de Buen Comportamiento (SPECS 7.5c-4), del tamaño del sobre, centrado con marcas de corte. */
-export function CertificateSheet({ childName, year }: { childName: string; year: number }) {
+export function CertificateSheet({ childName, year, seal }: { childName: string; year: number; seal?: SealInfo | null }) {
   const left = ((11 - CERT_IN.w) / 2 / 11) * 100;
   const top = ((8.5 - CERT_IN.h) / 2 / 8.5) * 100;
   return (
@@ -96,7 +99,7 @@ export function CertificateSheet({ childName, year }: { childName: string; year:
       {/* Se corta por el borde exterior del certificado. */}
       <CropMarks x={left} y={top} />
       <div className="absolute" style={{ left: `${left}%`, top: `${top}%`, width: `${100 - 2 * left}%`, height: `${100 - 2 * top}%` }}>
-        <CertificateCard childName={childName} year={year} fill />
+        <CertificateCard childName={childName} year={year} fill seal={seal} />
       </div>
       <p className="absolute inset-x-0 bottom-[6%] text-center text-[1.1cqw] text-neutral-500">
         Recorta por las marcas: {(CERT_IN.w * 2.54).toFixed(1)} × {(CERT_IN.h * 2.54).toFixed(1)} cm, entra en el sobre de {(ENVELOPE_IN.w * 2.54).toFixed(1)} × {(ENVELOPE_IN.h * 2.54).toFixed(1)} cm

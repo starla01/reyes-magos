@@ -1,5 +1,7 @@
 import { King, OctoStar, Sparkle } from "./Kings";
 import { P } from "./palette";
+import { Seal } from "./Seal";
+import type { SealInfo } from "@/lib/seal";
 import { Sheet } from "./Sheet";
 
 // Carta principal de los Reyes (SPECS 7.5 y 7.5c-1). Marco propio azul y dorado con arco.
@@ -14,9 +16,11 @@ export type LetterProps = {
   orderNumber?: string | null;
   qrSvg?: string | null;
   eventName?: string;
+  /** Sello de certificación: solo lo pasa la impresión de caja. */
+  seal?: SealInfo | null;
 };
 
-export function LetterSheet({ greeting, body, closing = "Con todo nuestro cariño,", folioCode, orderNumber, qrSvg }: LetterProps) {
+export function LetterSheet({ greeting, body, closing = "Con todo nuestro cariño,", folioCode, orderNumber, qrSvg, seal }: LetterProps) {
   // Ajusta el tamaño de letra al largo del mensaje para que siempre quepa en el arco.
   const len = body.length;
   const size = len > 1100 ? 2.2 : len > 900 ? 2.4 : len > 700 ? 2.6 : 2.8;
@@ -95,6 +99,8 @@ export function LetterSheet({ greeting, body, closing = "Con todo nuestro cariñ
           </div>
         </div>
       )}
+
+      {seal && <Seal code={seal.code} year={seal.year} size={16} style={{ left: "71%", top: "74%" }} />}
 
       {/* texto dentro del arco */}
       <div

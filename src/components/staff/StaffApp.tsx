@@ -10,6 +10,7 @@ type Letter = {
   pickupCode: string;
   folioCode: string | null;
   orderNumber: string | null;
+  sealCode: string | null;
   childName: string | null;
   tutor: string | null;
   phone: string | null;
@@ -173,7 +174,7 @@ function Counter({ me, onLogout }: { me: { name: string; role: string }; onLogou
               </p>
             </div>
             <span className="font-mono text-sm text-slate-500">
-              {l.status === "DELIVERED" ? l.folioCode : l.status === "VOID" ? "ANULADA" : "Pendiente"}
+              {l.status === "DELIVERED" ? `${l.folioCode} · sello ${l.sealCode}` : l.status === "VOID" ? "ANULADA" : "Pendiente"}
               {l.reprintCount > 0 ? ` · ${l.reprintCount} reimpr.` : ""}
             </span>
             {l.status === "PENDING_PICKUP" && (

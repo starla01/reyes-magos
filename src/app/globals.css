@@ -51,4 +51,10 @@
   .print-sheet { width: 8.5in !important; height: 11in !important; box-shadow: none !important; break-after: page; margin: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .print-sheet:last-child { break-after: auto; }
   .print-sheet.print-landscape { page: landscape; width: 11in !important; height: 8.5in !important; }
+  /* Las hojas solo se imprimen desde caja (/imprimir). Vistas previas y muestras no salen en papel. */
+  body:not(:has(.print-authorized)) main { display: none !important; }
+  body:not(:has(.print-authorized))::before {
+    content: "Esta es solo una vista previa. La cartita oficial, con su sello de los Reyes Magos, se imprime en caja.";
+    display: block; padding: 2in 1in; font: 20px/1.5 system-ui, sans-serif; text-align: center; color: #333;
+  }
 }

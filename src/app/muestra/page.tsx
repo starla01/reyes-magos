@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PrintButton } from "@/components/PrintButton";
 import { FreeLetter, PersonalizedSet } from "@/components/print/PrintSet";
 import { buildMessage } from "@/lib/reyes-messages";
+import { getStaff } from "@/lib/session";
 import type { Customization } from "@/lib/validation";
 
 export const metadata: Metadata = { title: "Muestra del set de impresión", robots: { index: false } };
@@ -28,6 +29,9 @@ export default function MuestraPage({ searchParams }: PageProps<"/muestra">) {
 async function Muestra({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const tipo = (await searchParams).tipo === "gratis" ? "gratis" : "personalizada";
   const qrSvg = await QRCode.toString("RM-2027-0042", { type: "svg", margin: 0 });
+  // Solo el staff con sesión ve (e imprime) la muestra con sello; el público solo ve el diseño.
+  const staff = await getStaff();
+  const seal = staff ? { code: "MUESTRA", year: 2027 } : null;
   return (
     <main className="min-h-screen bg-neutral-800 py-8 print:min-h-0 print:bg-white print:p-0">
       <div className="no-print mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 text-white">
@@ -37,11 +41,11 @@ async function Muestra({ searchParams }: { searchParams: Promise<Record<string, 
         </div>
         <PrintButton />
       </div>
-      <div className="print-area mx-auto flex max-w-3xl flex-col gap-8 px-4">
+      <div className={`print-area ${staff ? "print-authorized" : ""} mx-auto flex max-w-3xl flex-col gap-8 px-4`}>
         {tipo === "personalizada" ? (
-          <PersonalizedSet data={SAMPLE} eventDate={EVENT_DATE} orderNumber="PZ-2027-0001" folioCode="RM-2027-0043" qrSvg={qrSvg} />
+          <PersonalizedSet data={SAMPLE} eventDate={EVENT_DATE} orderNumber="PZ-2027-0001" folioCode="RM-2027-0043" qrSvg={qrSvg} seal={seal} />
         ) : (
-          <FreeLetter eventDate={EVENT_DATE} folioCode="RM-2027-0042" qrSvg={qrSvg} />
+          <FreeLetter eventDate={EVENT_DATE} folioCode="RM-2027-0042" qrSvg={qrSvg} seal={seal} />
         )}
       </div>
     </main>
