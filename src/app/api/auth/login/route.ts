@@ -8,6 +8,9 @@ import { clearLoginFailures, loginBlocked, registerLoginFailure, setSession } fr
 const schema = z.object({ username: z.string().trim().toLowerCase().min(1).max(40), pin: z.string().regex(/^\d{4,8}$/) });
 
 export async function POST(request: Request) {
+  if ((process.env.SESSION_SECRET ?? "").length < 32) {
+    return NextResponse.json({ error: "MISCONFIGURED", message: "Falta configurar SESSION_SECRET en el servidor (mínimo 32 caracteres)." }, { status: 500 });
+  }
   try {
     const { username, pin } = schema.parse(await request.json());
     if (loginBlocked(username)) {

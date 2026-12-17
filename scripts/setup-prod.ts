@@ -8,6 +8,9 @@ import { prisma } from "../src/lib/db";
 import { RULES } from "../prisma/rules";
 
 async function main() {
+  const secret = process.env.SESSION_SECRET ?? "";
+  if (secret.length < 32) throw new Error("setup: falta SESSION_SECRET en Vercel o tiene menos de 32 caracteres (usa: openssl rand -base64 48)");
+
   const events = await prisma.event.count();
   if (events === 0) {
     await prisma.event.create({
