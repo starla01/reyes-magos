@@ -27,7 +27,7 @@ export function CertificateSheet({ childName, year }: { childName: string; year:
       {/* Certificado al 75% de la hoja (8.25 × 6.4 in), centrado, con marcas de corte. */}
       {/* Se corta por el borde dorado exterior: 12.5% de margen + el borde de 30/1100 y 30/850 del certificado */}
       <CropMarks x={12.5 + (75 * 30) / 1100} y={12.5 + (75 * 30) / 850} />
-      <div className="absolute left-1/2 top-1/2 aspect-[11/8.5] w-3/4 -translate-x-1/2 -translate-y-1/2" style={{ containerType: "inline-size" }}>
+      <div className="absolute" style={{ left: "12.5%", top: "12.5%", width: "75%", height: "75%", containerType: "inline-size" }}>
         <svg viewBox="0 0 1100 850" className="absolute inset-0 h-full w-full" aria-hidden>
           <defs>
             <pattern id="cert-tile" width="50" height="50" patternUnits="userSpaceOnUse">
@@ -56,7 +56,7 @@ export function CertificateSheet({ childName, year }: { childName: string; year:
           <Sparkle x={160} y={680} r={14} fill={P.goldLight} />
           <Sparkle x={940} y={680} r={14} fill={P.goldLight} />
         </svg>
-        <div className="absolute inset-x-[12%] top-[15%] bottom-[15%] flex flex-col items-center justify-center text-center" style={{ color: P.blue }}>
+        <div className="absolute inset-x-[12%] top-[14%] bottom-[16%] flex flex-col items-center justify-center text-center" style={{ color: P.blue }}>
           <p style={{ fontFamily: "var(--font-title)", fontSize: "1.7cqw", letterSpacing: "0.35em" }}>CERTIFICADO OFICIAL</p>
           <p style={{ fontFamily: "var(--font-script)", fontSize: "8.2cqw", lineHeight: 1.05 }}>Buen Comportamiento</p>
           <p className="mt-[1.4cqw]" style={{ fontFamily: "var(--font-hand)", fontSize: "2.1cqw", color: P.ink }}>
