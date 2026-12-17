@@ -30,7 +30,7 @@ export function PrizeBanner() {
         className="prize-in fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-amber-300/40 bg-[#1b1236]/90 py-1.5 pl-1.5 pr-4 text-sm font-medium text-amber-200 shadow-lg shadow-black/40 backdrop-blur hover:border-amber-300 print:hidden"
         aria-label="Ver el premio de la rifa"
       >
-        <Image src="/premio-rifa.webp" alt="" width={32} height={32} className="h-8 w-8 rounded-full object-cover" />
+        <Image src="/premio-rifa.webp" alt="" width={32} height={32} className="h-8 w-8 rounded-full object-cover object-top" />
         Premio de la rifa
       </button>
     );
@@ -39,7 +39,7 @@ export function PrizeBanner() {
   return (
     <aside
       aria-label="Premio de la rifa gratuita"
-      className="prize-in fixed inset-x-3 bottom-3 z-40 overflow-hidden rounded-2xl border border-amber-300/30 bg-[#1b1236]/95 text-white shadow-2xl shadow-black/50 backdrop-blur sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-60 print:hidden"
+      className="prize-in fixed inset-x-3 bottom-3 z-40 overflow-hidden rounded-2xl border border-amber-300/30 bg-[#1b1236]/95 text-white shadow-2xl shadow-black/50 backdrop-blur sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-80 print:hidden"
     >
       <button
         type="button"
@@ -49,19 +49,17 @@ export function PrizeBanner() {
       >
         ×
       </button>
-      <div className="flex items-center gap-3 p-2.5 sm:block sm:p-0">
-        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:aspect-[16/10] sm:h-auto sm:w-full sm:rounded-none">
-          <Image src="/premio-rifa.webp" alt="Consola de videojuegos portátil, premio de la rifa" fill sizes="(min-width: 640px) 240px, 80px" className="object-cover object-[50%_45%]" />
-          <span className="absolute left-2 top-2 hidden rounded-full bg-amber-300 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#1b1236] sm:block">
-            Premio
-          </span>
+      <div className="flex items-center gap-3 p-2.5 sm:gap-4 sm:p-3">
+        <div className="relative aspect-[419/660] w-14 shrink-0 overflow-hidden rounded-lg bg-black sm:w-28 sm:rounded-xl">
+          <Image src="/premio-rifa.webp" alt="Consola de videojuegos portátil, premio de la rifa" fill sizes="(min-width: 640px) 112px, 56px" className="object-cover" />
         </div>
-        <div className="min-w-0 pr-6 sm:p-3.5 sm:pr-3.5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-200/80">Rifa gratuita</p>
-          <p className="mt-1 text-base font-semibold leading-tight sm:text-base">Gana una consola de videojuegos portátil</p>
+        <div className="min-w-0 pr-6 sm:pr-4">
+          <span className="hidden rounded-full bg-amber-300 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#1b1236] sm:inline-block">Premio</span>
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-200/80 sm:mt-2">Rifa gratuita</p>
+          <p className="mt-1 text-base font-semibold leading-tight">Gana una consola de videojuegos portátil</p>
           <p className="mt-1 hidden text-xs text-white/55 sm:block">Tu cartita trae el folio. No hay que comprar nada.</p>
           <div className="mt-2 flex gap-3 text-sm sm:mt-3">
-            <a href="#registro" onClick={() => set("min")} className="font-medium text-amber-300 hover:text-amber-200">
+            <a href="#registro" onClick={() => set("min")} className="whitespace-nowrap font-medium text-amber-300 hover:text-amber-200">
               Quiero participar →
             </a>
             <a href="/bases" className="text-white/50 hover:text-white/80">Bases</a>
