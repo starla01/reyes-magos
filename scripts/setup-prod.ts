@@ -30,9 +30,9 @@ async function main() {
     const cajaPin = process.env.CAJA_PIN ?? "";
     const weak = ["2027", "0601", "1234", "0000", "1111"];
     for (const [name, pin] of [["ADMIN_PIN", adminPin], ["CAJA_PIN", cajaPin]] as const) {
-      if (!/^\d{6,8}$/.test(pin) || weak.includes(pin)) {
-        throw new Error(`setup: define ${name} en Vercel (6 a 8 dígitos) antes del primer deploy`);
-      }
+      if (!pin) throw new Error(`setup: falta la variable ${name} en Vercel (Settings → Environment Variables, entorno Production)`);
+      if (!/^\d{6,8}$/.test(pin)) throw new Error(`setup: ${name} debe tener de 6 a 8 dígitos, solo números (tiene ${pin.length} caracteres)`);
+      if (weak.includes(pin)) throw new Error(`setup: ${name} es un PIN de prueba; usa otro`);
     }
     await prisma.staffUser.createMany({
       data: [
